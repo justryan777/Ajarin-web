@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AJARIN WEB - Belajar no ribet.">
+  <title>AJARIN WEB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>AJARIN WEB</strong><small>BELAJAR NO RIBET PAKE AJARIN WEB!</small></div>
+    <nav><button id="accountBtn">Akun</button><button id="settingsBtn">Setting</button><span class="coin">🪙 <b id="coinCount">0</b></span></nav>
+  </header>
+
+  <main id="homePage" class="page">
+    <section class="welcome panel">
+      <div><p class="eyebrow">RUANG BELAJAR DIGITAL</p><h1>Belajar jadi lebih gampang.</h1><p>Pilih pelajaran, pahami materi, lalu uji kemampuanmu.</p></div>
+      <div class="level"><label for="levelSelect">Jenjang pendidikan</label><select id="levelSelect"><option>SD</option><option>SMP</option><option>SMA/SMK</option></select></div>
+    </section>
+
+    <section class="stats">
+      <article class="panel stat"><span>📚</span><div><small>Mata pelajaran</small><b id="subjectCount">6</b></div></article>
+      <article class="panel stat"><span>🏆</span><div><small>Kuis selesai</small><b id="quizCount">0</b></div><button id="startQuizBtn" class="small-btn">Mulai kuis</button></article>
+      <article class="panel stat shifu-stat"><span>🤖</span><div><small>Level SHIFU</small><b>1</b></div><button id="openShifuBtn" class="small-btn">SHIFU AI</button></article>
+    </section>
+
+    <section><div class="section-heading"><div><p class="eyebrow">MULAI BELAJAR</p><h2>Pilih mata pelajaran</h2></div></div><div id="subjects" class="subject-grid"></div></section>
+    <section id="lessonPanel" class="panel lesson hidden"><button id="closeLesson" class="close">✕</button><p class="eyebrow">MATERI BELAJAR</p><h2 id="lessonTitle"></h2><div id="lessonText"></div></section>
+  </main>
+
+  <main id="quizPage" class="page hidden">
+    <button class="backBtn">← Kembali</button><section class="panel quiz-panel"><p class="eyebrow">LATIHAN SOAL</p><h1>Mulai kuis</h1>
+      <label>Mata pelajaran<select id="quizSubject"></select></label>
+      <label>Jumlah soal<select id="questionCount"><option value="3">3 soal</option><option value="5">5 soal</option></select></label>
+      <button id="beginQuiz" class="primary">Mulai mengerjakan</button>
+      <div id="quizArea" class="hidden"></div>
+    </section>
+  </main>
+
+  <main id="shifuPage" class="page hidden">
+    <button class="backBtn">← Kembali</button><section class="panel chat-panel">
+      <div class="chat-title"><div><p class="eyebrow">ASISTEN BELAJAR</p><h1>🤖 SHIFU AI</h1></div><select id="shifuSubject"><option>Umum</option><option>IPAS</option><option>Matematika</option><option>Bahasa Indonesia</option><option>PPKn</option><option>Agama</option><option>Bahasa Inggris</option></select></div>
+      <div id="chatMessages" class="messages"><div class="bubble bot">Halo! Aku SHIFU. Pilih pelajaran, lalu tanyakan apa yang ingin kamu pelajari. Untuk saat ini aku menggunakan jawaban bantuan dasar, belum terhubung ke AI online.</div></div>
+      <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Tulis pertanyaanmu..." autocomplete="off" required><button class="primary">Kirim</button></form>
+      <p class="hint">Agar SHIFU bisa menjawab dengan AI sungguhan, hubungkan halaman ini ke backend dan API AI yang aman.</p>
+    </section>
+  </main>
+
+  <dialog id="accountDialog"><form method="dialog" class="dialog-content"><button class="close">✕</button><h2>Akun</h2><label>Nama kamu<input id="nameInput" placeholder="Masukkan nama"></label><button id="saveName" class="primary" value="ok">Simpan</button></form></dialog>
+  <dialog id="settingsDialog"><form method="dialog" class="dialog-content"><button class="close">✕</button><h2>Pengaturan</h2><label>Tema<select id="themeSelect"><option value="light">Terang</option><option value="dark">Gelap</option></select></label><button class="primary" value="ok">Selesai</button></form></dialog>
+  <script src="script.js"></script>
+</body>
+</html>
